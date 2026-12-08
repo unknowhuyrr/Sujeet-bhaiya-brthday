@@ -244,11 +244,11 @@ function closeWish() {
 
 // PHOTOS
 const photos = [
-    "assets/photo1.jpeg",
-    "assets/photo2.jpeg",
-    "assets/photo3.jpeg",
-    "assets/photo4.jpeg",
-    "assets/photo5.jpeg"
+    "photo1.jpeg",
+    "photo2.jpeg",
+    "photo3.jpeg",
+    "photo4.jpeg",
+    "photo5.jpeg"
 ];
 
 let currentPhoto = 0;
