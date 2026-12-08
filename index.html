@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Sujeet Bhaiya 🎂</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="assets/music.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="musicBtn" onclick="toggleMusic()">🔇</button>
+
+  <!-- PASSWORD -->
+  <section id="password" class="screen active">
+    <div class="card">
+      <div class="emoji">🎁</div>
+      <h1>One Little Surprise</h1>
+      <p>Enter your password that your brother sent you ❤️</p>
+
+      <input
+        type="password"
+        id="passwordInput"
+        placeholder="Enter password"
+        autocomplete="off"
+      >
+
+      <button class="main-btn" onclick="checkPassword()">
+        Unlock Surprise 💝
+      </button>
+
+      <p id="wrongPassword" class="error"></p>
+    </div>
+  </section>
+
+
+  <!-- INTRO -->
+  <section id="intro" class="screen">
+    <div class="card">
+      <div class="emoji">🎂</div>
+      <h1>Happy Birthday</h1>
+      <h2>Sujeet Bhaiya ❤️</h2>
+      <p>A little surprise for you...</p>
+
+      <button class="main-btn" onclick="nextScreen('wish')">
+        Tap to Continue ✨
+      </button>
+    </div>
+  </section>
+
+
+  <!-- WISH -->
+  <section id="wish" class="screen">
+    <div class="card">
+      <div class="emoji">🌟</div>
+      <h1>Make a Wish</h1>
+      <p>Happy birthday to someone worth celebrating! 🥳</p>
+
+      <button class="main-btn" onclick="nextScreen('tree')">
+        Make a Wish ✨
+      </button>
+    </div>
+  </section>
+
+
+  <!-- TREE -->
+  <section id="tree" class="screen">
+    <div class="card wide">
+      <h1>Something special is growing... 🌱</h1>
+
+      <div id="treeArea">
+        <div class="tree-trunk"></div>
+        <div id="treeHeart"></div>
+      </div>
+
+      <h2>It's officially your day 🎉</h2>
+      <p>Happy Birthday Dear Sujeet Bhaiya ❤️</p>
+
+      <button id="treeBtn" class="main-btn hidden" onclick="nextScreen('cake')">
+        Continue 🎂
+      </button>
+    </div>
+  </section>
+
+
+  <!-- CAKE -->
+  <section id="cake" class="screen">
+    <div class="card">
+      <h1>Let's make something sweet 🎂</h1>
+      <p>Let's make a birthday cake for you!</p>
+
+      <div id="cakeArea"></div>
+
+      <p id="candleText">Tap each candle flame to blow it out 🕯️</p>
+
+      <button id="cakeBtn" class="main-btn hidden" onclick="nextScreen('balloons')">
+        Keep Going 🎈
+      </button>
+    </div>
+  </section>
+
+
+  <!-- BALLOONS -->
+  <section id="balloons" class="screen">
+    <div class="card wide">
+      <h1>Make a Wish 🎈</h1>
+      <p>Pop all the balloons one by one!</p>
+
+      <div id="balloonArea"></div>
+
+      <button id="balloonBtn" class="main-btn hidden" onclick="nextScreen('photos')">
+        Keep Going 📸
+      </button>
+    </div>
+  </section>
+
+
+  <!-- WISH POPUP -->
+  <div id="wishPopup" class="popup">
+    <div class="popup-card">
+      <div id="popupWish"></div>
+      <button class="main-btn" onclick="closeWish()">Nice ❤️</button>
+    </div>
+  </div>
+
+
+  <!-- PHOTOS -->
+  <section id="photos" class="screen">
+    <div class="card wide">
+      <h1>Some Memories 📸</h1>
+
+      <div
+        id="photoSlider"
+        class="photo-slider"
+        ontouchstart="touchStart(event)"
+        ontouchend="touchEnd(event)"
+      >
+        <img id="mainPhoto" src="assets/photo1.jpg" alt="Memory">
+      </div>
+
+      <p id="photoCount">1 / 5</p>
+
+      <div class="photo-buttons">
+        <button class="small-btn" onclick="previousPhoto()">←</button>
+        <button class="small-btn" onclick="nextPhoto()">→</button>
+      </div>
+
+      <button id="photoBtn" class="main-btn hidden" onclick="nextScreen('clip')">
+        Keep Going 🎬
+      </button>
+    </div>
+  </section>
+
+
+  <!-- VIDEO -->
+  <section id="clip" class="screen">
+    <div class="card wide">
+      <h1>A Little Surprise For You 🐱</h1>
+
+      <p>Watch this little birthday performance 😂🎸🎂</p>
+
+      <video id="catVideo" controls playsinline>
+        <source src="assets/cat-video.mp4" type="video/mp4">
+      </video>
+
+      <button class="main-btn" onclick="nextScreen('gift')">
+        Continue 🎁
+      </button>
+    </div>
+  </section>
+
+
+  <!-- GIFT -->
+  <section id="gift" class="screen">
+    <div class="card">
+      <div id="giftBox" class="gift-box" onclick="revealGift()">
+        🎁
+      </div>
+
+      <h1 id="giftTitle">Tap to see your gift</h1>
+
+      <div id="giftMessage" class="hidden">
+        <p>You're genuinely one of the easiest seniors to talk to. 😄</p>
+        <p>Thanks for always keeping the vibe friendly and comfortable.</p>
+        <p>Stay the same awesome person, Bhaiya! ✨</p>
+
+        <button class="main-btn" onclick="showFinal()">
+          One Last Surprise ❤️
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FINAL -->
+  <section id="final" class="screen">
+    <div id="finalBalloons"></div>
+
+    <div class="card wide final-card">
+      <div class="emoji">🎉🎂❤️</div>
+
+      <h1>Happy Birthday Sujeet Bhaiya!</h1>
+
+      <p class="birthday-text">
+        Happy Birthday Sujeet Bhaiya! 🎂🥳 Aapke saath hamesha ek alag hi
+        comfort aur friendly vibe feel hoti hai. Aap sirf bade bhai jaise nahi
+        ho, balki ek aise person ho jinke saath mazaak, masti aur baatein sab
+        kuch easily share ki ja sakti hain. 😄❤️ Bas aise hi hamesha khush raho,
+        haste raho aur life mein jo bhi chaho woh sab achieve karo. Bhagwan
+        aapko hamesha healthy, happy aur successful rakhe. 🎉✨ Enjoy your
+        special day to the fullest, Bhaiya! Once again, Happy Birthday! ❤️🎂
+      </p>
+
+      <h2>Gift from Aman 😁</h2>
+      <p>— From Aman ❤️</p>
+    </div>
+  </section>
+
+
+  <!-- IMPORTANT -->
+  <script src="script.js"></script>
+
+</body>
+</html>
