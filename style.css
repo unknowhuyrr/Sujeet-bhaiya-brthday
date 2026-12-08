@@ -427,3 +427,14 @@ video {
     height: 300px;
   }
 }
+#giftMessage {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+#giftMessage.hidden {
+    display: block !important;
+}
