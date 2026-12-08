@@ -327,6 +327,10 @@ video.addEventListener("ended", () => {
 
 
 // GIFT
+// ===============================
+// GIFT
+// ===============================
+
 let giftOpened = false;
 
 function revealGift() {
@@ -341,31 +345,65 @@ function revealGift() {
         "A little message for you ❤️";
 
     document.getElementById("giftInstruction").textContent =
-        "Mission almost complete!";
+        "One last surprise is waiting...";
 
     document.getElementById("giftMessage")
         .classList.remove("hidden");
 }
 
 
-// FINAL
+// ===============================
+// FINAL SURPRISE
+// ===============================
+
 function showFinal() {
 
-    nextScreen("final");
+    // Hide every screen
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    // Show final screen
+    const finalScreen = document.getElementById("final");
+
+    if (finalScreen) {
+        finalScreen.classList.add("active");
+    }
+
+    // Update mission text
+    const levelText = document.getElementById("levelText");
+
+    if (levelText) {
+        levelText.textContent = "MISSION COMPLETE 🏆";
+    }
 
     createFinalBalloons();
-
     createSparkles();
 }
 
+
+// ===============================
+// FINAL BALLOONS
+// ===============================
+
 function createFinalBalloons() {
 
-    const area =
-        document.getElementById("finalBalloons");
+    const area = document.getElementById("finalBalloons");
 
-    const emojis = ["🎈", "🎈", "💗", "🎈", "✨", "🎈"];
+    if (!area) return;
 
-    for (let i = 0; i < 20; i++) {
+    area.innerHTML = "";
+
+    const emojis = [
+        "🎈",
+        "🎈",
+        "💗",
+        "🎈",
+        "✨",
+        "🎉"
+    ];
+
+    for (let i = 0; i < 25; i++) {
 
         const balloon = document.createElement("div");
 
@@ -378,17 +416,20 @@ function createFinalBalloons() {
             Math.random() * 95 + "%";
 
         balloon.style.animationDelay =
-            Math.random() * 5 + "s";
+            Math.random() * 4 + "s";
 
         area.appendChild(balloon);
     }
 }
 
 
+// ===============================
 // SPARKLES
+// ===============================
+
 function createSparkles() {
 
-    for (let i = 0; i < 25; i++) {
+    for (let i = 0; i < 30; i++) {
 
         const sparkle = document.createElement("div");
 
@@ -397,7 +438,7 @@ function createSparkles() {
         sparkle.style.position = "fixed";
         sparkle.style.left = Math.random() * 100 + "%";
         sparkle.style.top = Math.random() * 100 + "%";
-        sparkle.style.zIndex = "3000";
+        sparkle.style.zIndex = "9999";
         sparkle.style.pointerEvents = "none";
         sparkle.style.fontSize = "20px";
 
@@ -405,6 +446,6 @@ function createSparkles() {
 
         setTimeout(() => {
             sparkle.remove();
-        }, 1200);
+        }, 1500);
     }
 }
