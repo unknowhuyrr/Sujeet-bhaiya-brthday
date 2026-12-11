@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Birthday Mission — Abhiraj 🎂</title>
+    <title>Abhiraj Birthday 🎂</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -16,19 +16,20 @@
 <button id="musicBtn" class="music-btn" onclick="toggleMusic()">🔊</button>
 
 <div id="gameProgress" class="game-progress">
-    <span id="levelText">BIRTHDAY MISSION</span>
+    <span id="levelText">MISSION 1</span>
 </div>
 
 
 <!-- PASSWORD -->
 <section id="password" class="screen active">
-    <div class="card">
-        <div class="big-icon">🔐</div>
-        <p class="label">PRIVATE BIRTHDAY MISSION</p>
+    <div class="game-card">
+        <div class="game-icon">🔐</div>
+
+        <p class="small-label">PRIVATE BIRTHDAY MISSION</p>
 
         <h1>Ready for a surprise?</h1>
 
-        <p>Enter your password that your friend sent you 😎</p>
+        <p>Enter your password that your friend sent you</p>
 
         <input
             id="passwordInput"
@@ -37,7 +38,7 @@
         >
 
         <button class="game-btn" onclick="checkPassword()">
-            🔓 Unlock Surprise
+            🔓 Unlock Mission
         </button>
 
         <p id="wrongPassword" class="error"></p>
@@ -47,38 +48,43 @@
 
 <!-- INTRO -->
 <section id="intro" class="screen">
-    <div class="card">
-        <div class="big-icon">🎂</div>
-        <p class="label">MISSION UNLOCKED</p>
+    <div class="game-card">
 
-        <h1>Happy Birthday Abhiraj! 🎉</h1>
+        <div class="game-icon">🎮</div>
+
+        <p class="small-label">MISSION UNLOCKED</p>
+
+        <h1>Happy Birthday Abhiraj! 🎂</h1>
 
         <p class="subtitle">
             A little surprise for you...
         </p>
 
-        <div class="info-box">
-            🎯 Your birthday mission has officially started!
+        <div class="mission-box">
+            <span>🎯</span>
+            <p>Your birthday mission has officially started.</p>
         </div>
 
         <button class="game-btn" onclick="nextScreen('wish')">
             START MISSION →
         </button>
+
     </div>
 </section>
 
 
 <!-- WISH -->
 <section id="wish" class="screen">
-    <div class="card">
-        <div class="big-icon">🌟</div>
+    <div class="game-card">
 
-        <p class="label">MISSION 2</p>
+        <div class="game-icon">🌟</div>
 
-        <h1>Make a Wish ✨</h1>
+        <p class="small-label">MISSION 2</p>
+
+        <h1>Make a Wish</h1>
 
         <p>
-            Happy birthday to a friend who's genuinely worth celebrating! ❤️
+            Happy birthday to someone worth celebrating. ❤️
         </p>
 
         <div class="wish-orb">✨</div>
@@ -86,19 +92,20 @@
         <button class="game-btn" onclick="nextScreen('tree')">
             I MADE MY WISH →
         </button>
+
     </div>
 </section>
 
 
 <!-- TREE -->
 <section id="tree" class="screen">
-    <div class="card wide">
+    <div class="game-card wide">
 
-        <p class="label">MISSION 3 • GROW THE TREE</p>
+        <p class="small-label">MISSION 3 • GROW THE TREE</p>
 
         <h1>Something special is growing... 🌱</h1>
 
-        <p>Watch carefully 👀</p>
+        <p>Watch carefully.</p>
 
         <div id="treeHeart" class="tree-area">
             <div class="tree-trunk"></div>
@@ -124,9 +131,9 @@
 
 <!-- CAKE -->
 <section id="cake" class="screen">
-    <div class="card">
+    <div class="game-card">
 
-        <p class="label">MISSION 4 • CAKE CHALLENGE</p>
+        <p class="small-label">MISSION 4 • CAKE CHALLENGE</p>
 
         <h1>Let's make something sweet 🎂</h1>
 
@@ -152,13 +159,13 @@
 
 <!-- BALLOONS -->
 <section id="balloons" class="screen">
-    <div class="card balloon-card">
+    <div class="game-card balloon-card">
 
-        <p class="label">MISSION 5 • POP CHALLENGE</p>
+        <p class="small-label">MISSION 5 • POP CHALLENGE</p>
 
         <h1>Pop all the balloons! 🎈</h1>
 
-        <p>Every balloon has a special wish for you.</p>
+        <p>Each balloon has a special wish for you.</p>
 
         <div id="balloonArea" class="balloon-area"></div>
 
@@ -176,6 +183,7 @@
 
 <!-- WISH POPUP -->
 <div id="wishPopup" class="wish-popup">
+
     <div class="wish-popup-card">
 
         <div class="popup-icon">💗</div>
@@ -187,18 +195,19 @@
         </button>
 
     </div>
+
 </div>
 
 
 <!-- PHOTOS -->
 <section id="photos" class="screen">
-    <div class="card wide">
+    <div class="game-card wide">
 
-        <p class="label">MISSION 6 • ABHIRAJ'S GALLERY</p>
+        <p class="small-label">MISSION 6 • ABHIRAJ'S MEMORIES</p>
 
         <h1>Some memories 📸</h1>
 
-        <p>Swipe through all the photos!</p>
+        <p>Swipe through all the pictures.</p>
 
         <div
             id="photoFrame"
@@ -208,21 +217,23 @@
         >
             <img
                 id="mainPhoto"
-                src="abhiraj1.jpg"
+                src="abhiraj1.jpeg"
                 alt="Abhiraj"
             >
         </div>
 
         <div class="photo-controls">
+
             <button onclick="previousPhoto()">←</button>
 
             <span id="photoCount">1 / 5</span>
 
             <button onclick="nextPhoto()">→</button>
+
         </div>
 
         <p class="swipe-hint">
-            ← Swipe to explore →
+            ← Swipe →
         </p>
 
         <button
@@ -239,9 +250,9 @@
 
 <!-- VIDEO -->
 <section id="clip" class="screen">
-    <div class="card wide">
+    <div class="game-card wide">
 
-        <p class="label">MISSION 7 • SPECIAL DELIVERY</p>
+        <p class="small-label">MISSION 7 • SPECIAL DELIVERY</p>
 
         <h1>A little surprise has arrived 🐱</h1>
 
@@ -249,9 +260,18 @@
 
         <div class="video-frame">
 
-            <video id="catVideo" controls playsinline>
-                <source src="cat-video.mp4" type="video/mp4">
+            <video
+                id="catVideo"
+                controls
+                playsinline
+            >
+                <source
+                    src="cat-video.mp4"
+                    type="video/mp4"
+                >
+
                 Your browser does not support video.
+
             </video>
 
         </div>
@@ -269,9 +289,10 @@
 
 <!-- GIFT -->
 <section id="gift" class="screen">
-    <div class="card">
 
-        <p class="label">FINAL MISSION</p>
+    <div class="game-card">
+
+        <p class="small-label">FINAL MISSION</p>
 
         <h1 id="giftTitle">
             Tap to see your gift 🎁
@@ -293,16 +314,15 @@
 
             <p class="final-message">
                 Happy Birthday Abhiraj! 🎂🥳
-                Tere saath hamesha ek alag hi comfort aur
-                friendly vibe feel hoti hai. Tu sirf ek classmate
-                nahi, balki ek aisa dost hai jiske saath mazaak,
-                masti aur random baatein sab kuch easily share
-                kiya ja sakta hai. 😄❤️
+                Tere saath hamesha ek alag hi comfort aur friendly vibe
+                feel hoti hai. Tu sirf ek classmate nahi, balki ek aisa
+                dost hai jiske saath mazaak, masti aur baatein sab kuch
+                easily share kiya ja sakta hai. 😄❤️
 
-                Bas aise hi hamesha khush reh, haste reh aur
-                life mein jo bhi chahta hai woh sab achieve kar.
-                Bhagwan tujhe hamesha healthy, happy aur
-                successful rakhe. 🎉✨
+                Bas aise hi hamesha khush reh, haste reh aur life mein
+                jo bhi chahta hai woh sab achieve kar.
+                Bhagwan tujhe hamesha healthy, happy aur successful rakhe.
+                🎉✨
 
                 Enjoy your special day to the fullest, bro!
                 Once again, Happy Birthday Abhiraj! ❤️🎂
@@ -328,6 +348,7 @@
         </div>
 
     </div>
+
 </section>
 
 
@@ -350,18 +371,20 @@
         <p class="final-message">
 
             Happy Birthday Abhiraj! 🎂🥳
-            Tere saath hamesha ek alag hi comfort aur
-            friendly vibe feel hoti hai. Tu sirf ek classmate
-            nahi, balki ek aisa dost hai jiske saath mazaak,
-            masti aur random baatein sab kuch easily share
-            kiya ja sakta hai. 😄❤️
 
-            Bas aise hi hamesha khush reh, haste reh aur
-            life mein jo bhi chahta hai woh sab achieve kar.
-            Bhagwan tujhe hamesha healthy, happy aur
-            successful rakhe. 🎉✨
+            Tere saath hamesha ek alag hi comfort aur friendly vibe
+            feel hoti hai. Tu sirf ek classmate nahi, balki ek aisa
+            dost hai jiske saath mazaak, masti aur baatein sab kuch
+            easily share kiya ja sakta hai. 😄❤️
+
+            Bas aise hi hamesha khush reh, haste reh aur life mein
+            jo bhi chahta hai woh sab achieve kar.
+
+            Bhagwan tujhe hamesha healthy, happy aur successful rakhe.
+            🎉✨
 
             Enjoy your special day to the fullest, bro!
+
             Once again, Happy Birthday Abhiraj! ❤️🎂
 
         </p>
