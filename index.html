@@ -1,242 +1,385 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Birthday Sujeet Bhaiya 🎂</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Mission — Abhiraj 🎂</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- Background Music -->
-  <audio id="bgMusic" loop>
+<audio id="bgMusic" loop>
     <source src="music.mp3" type="audio/mpeg">
-  </audio>
+</audio>
 
-  <button id="musicBtn" onclick="toggleMusic()">🔇</button>
+<button id="musicBtn" class="music-btn" onclick="toggleMusic()">🔊</button>
 
-  <!-- PASSWORD -->
-  <section id="password" class="screen active">
-    <div class="card">
-      <div class="emoji">🎁</div>
-      <h1>One Little Surprise</h1>
-      <p>Enter your password that your brother sent you ❤️</p>
-
-      <input
-        type="password"
-        id="passwordInput"
-        placeholder="Enter password"
-        autocomplete="off"
-      >
-
-      <button class="main-btn" onclick="checkPassword()">
-        Unlock Surprise 💝
-      </button>
-
-      <p id="wrongPassword" class="error"></p>
-    </div>
-  </section>
-
-
-  <!-- INTRO -->
-  <section id="intro" class="screen">
-    <div class="card">
-      <div class="emoji">🎂</div>
-      <h1>Happy Birthday</h1>
-      <h2>Sujeet Bhaiya ❤️</h2>
-      <p>A little surprise for you...</p>
-
-      <button class="main-btn" onclick="nextScreen('wish')">
-        Tap to Continue ✨
-      </button>
-    </div>
-  </section>
-
-
-  <!-- WISH -->
-  <section id="wish" class="screen">
-    <div class="card">
-      <div class="emoji">🌟</div>
-      <h1>Make a Wish</h1>
-      <p>Happy birthday to someone worth celebrating! 🥳</p>
-
-      <button class="main-btn" onclick="nextScreen('tree')">
-        Make a Wish ✨
-      </button>
-    </div>
-  </section>
-
-
-  <!-- TREE -->
-  <section id="tree" class="screen">
-    <div class="card wide">
-      <h1>Something special is growing... 🌱</h1>
-
-      <div id="treeArea">
-        <div class="tree-trunk"></div>
-        <div id="treeHeart"></div>
-      </div>
-
-      <h2>It's officially your day 🎉</h2>
-      <p>Happy Birthday Dear Sujeet Bhaiya ❤️</p>
-
-      <button id="treeBtn" class="main-btn hidden" onclick="nextScreen('cake')">
-        Continue 🎂
-      </button>
-    </div>
-  </section>
-
-
-  <!-- CAKE -->
-  <section id="cake" class="screen">
-    <div class="card">
-      <h1>Let's make something sweet 🎂</h1>
-      <p>Let's make a birthday cake for you!</p>
-
-      <div id="cakeArea"></div>
-
-      <p id="candleText">Tap each candle flame to blow it out 🕯️</p>
-
-      <button id="cakeBtn" class="main-btn hidden" onclick="nextScreen('balloons')">
-        Keep Going 🎈
-      </button>
-    </div>
-  </section>
-
-
-  <!-- BALLOONS -->
-  <section id="balloons" class="screen">
-    <div class="card wide">
-      <h1>Make a Wish 🎈</h1>
-      <p>Pop all the balloons one by one!</p>
-
-      <div id="balloonArea"></div>
-
-      <button id="balloonBtn" class="main-btn hidden" onclick="nextScreen('photos')">
-        Keep Going 📸
-      </button>
-    </div>
-  </section>
-
-
-  <!-- WISH POPUP -->
-  <div id="wishPopup" class="popup">
-    <div class="popup-card">
-      <div id="popupWish"></div>
-      <button class="main-btn" onclick="closeWish()">Nice ❤️</button>
-    </div>
-  </div>
-
-
-  <!-- PHOTOS -->
-  <section id="photos" class="screen">
-    <div class="card wide">
-      <h1>Some Memories 📸</h1>
-
-      <div
-        id="photoSlider"
-        class="photo-slider"
-        ontouchstart="touchStart(event)"
-        ontouchend="touchEnd(event)"
-      >
-        <img id="mainPhoto" src="photo1.jpeg" alt="Memory">
-      </div>
-
-      <p id="photoCount">1 / 5</p>
-
-      <div class="photo-buttons">
-        <button class="small-btn" onclick="previousPhoto()">←</button>
-        <button class="small-btn" onclick="nextPhoto()">→</button>
-      </div>
-
-      <button id="photoBtn" class="main-btn hidden" onclick="nextScreen('clip')">
-        Keep Going 🎬
-      </button>
-    </div>
-  </section>
-
-
-  <!-- VIDEO -->
-  <section id="clip" class="screen">
-    <div class="card wide">
-      <h1>A Little Surprise For You 🐱</h1>
-
-      <p>Watch this little birthday performance 😂🎸🎂</p>
-
-      <video id="catVideo" controls playsinline>
-        <source src="cat-video.mp4" type="video/mp4">
-      </video>
-
-      <button class="main-btn" onclick="nextScreen('gift')">
-        Continue 🎁
-      </button>
-    </div>
-  </section>
-
-
-  <!-- GIFT -->
-  <section id="gift" class="screen">
-    <div class="card">
-      <div id="giftBox" class="gift-box" onclick="revealGift()">
-        🎁
-      </div>
-
-      <h1 id="giftTitle">Tap to see your gift</h1>
-<div id="giftMessage" class="hidden">
-
-    <p>
-        Happy Birthday Sujeet Bhaiya! 🎂🥳 Aapke saath hamesha ek alag hi comfort aur friendly vibe feel hoti hai.
-        Aap sirf bade bhai jaise nahi ho, balki ek aise person ho jinke saath mazaak, masti aur baatein sab kuch easily share ki ja sakti hain. 😄❤️
-        Bas aise hi hamesha khush raho, haste raho aur life mein jo bhi chaho woh sab achieve karo.
-        Bhagwan aapko hamesha healthy, happy aur successful rakhe. 🎉✨
-        Enjoy your special day to the fullest, Bhaiya! Once again, Happy Birthday! ❤️🎂
-    </p>
-
-   <div class="gift-from">Gift from Aman 😁</div>
-
-<div class="from">— From Aman ❤️</div>
-
-<button id="finalBtn" class="game-btn" type="button" onclick="showFinal()">
-    🎉 ONE LAST SURPRISE 🎉
-</button>
+<div id="gameProgress" class="game-progress">
+    <span id="levelText">BIRTHDAY MISSION</span>
 </div>
+
+
+<!-- PASSWORD -->
+<section id="password" class="screen active">
+    <div class="card">
+        <div class="big-icon">🔐</div>
+        <p class="label">PRIVATE BIRTHDAY MISSION</p>
+
+        <h1>Ready for a surprise?</h1>
+
+        <p>Enter your password that your friend sent you 😎</p>
+
+        <input
+            id="passwordInput"
+            type="password"
+            placeholder="Enter password"
+        >
+
+        <button class="game-btn" onclick="checkPassword()">
+            🔓 Unlock Surprise
+        </button>
+
+        <p id="wrongPassword" class="error"></p>
     </div>
-  </section>
+</section>
 
 
-  <!-- FINAL -->
-  <section id="final" class="screen">
+<!-- INTRO -->
+<section id="intro" class="screen">
+    <div class="card">
+        <div class="big-icon">🎂</div>
+        <p class="label">MISSION UNLOCKED</p>
+
+        <h1>Happy Birthday Abhiraj! 🎉</h1>
+
+        <p class="subtitle">
+            A little surprise for you...
+        </p>
+
+        <div class="info-box">
+            🎯 Your birthday mission has officially started!
+        </div>
+
+        <button class="game-btn" onclick="nextScreen('wish')">
+            START MISSION →
+        </button>
+    </div>
+</section>
+
+
+<!-- WISH -->
+<section id="wish" class="screen">
+    <div class="card">
+        <div class="big-icon">🌟</div>
+
+        <p class="label">MISSION 2</p>
+
+        <h1>Make a Wish ✨</h1>
+
+        <p>
+            Happy birthday to a friend who's genuinely worth celebrating! ❤️
+        </p>
+
+        <div class="wish-orb">✨</div>
+
+        <button class="game-btn" onclick="nextScreen('tree')">
+            I MADE MY WISH →
+        </button>
+    </div>
+</section>
+
+
+<!-- TREE -->
+<section id="tree" class="screen">
+    <div class="card wide">
+
+        <p class="label">MISSION 3 • GROW THE TREE</p>
+
+        <h1>Something special is growing... 🌱</h1>
+
+        <p>Watch carefully 👀</p>
+
+        <div id="treeHeart" class="tree-area">
+            <div class="tree-trunk"></div>
+        </div>
+
+        <h2>It's officially your day 🎉</h2>
+
+        <p class="highlight">
+            Happy Birthday Dear Abhiraj ❤️
+        </p>
+
+        <button
+            id="treeBtn"
+            class="game-btn hidden"
+            onclick="nextScreen('cake')"
+        >
+            NEXT MISSION →
+        </button>
+
+    </div>
+</section>
+
+
+<!-- CAKE -->
+<section id="cake" class="screen">
+    <div class="card">
+
+        <p class="label">MISSION 4 • CAKE CHALLENGE</p>
+
+        <h1>Let's make something sweet 🎂</h1>
+
+        <p>Tap every candle flame to blow them out!</p>
+
+        <div id="cakeArea" class="cake-area"></div>
+
+        <p id="candleText" class="challenge-text">
+            3 candles remaining 🕯️
+        </p>
+
+        <button
+            id="cakeBtn"
+            class="game-btn hidden"
+            onclick="nextScreen('balloons')"
+        >
+            CONTINUE →
+        </button>
+
+    </div>
+</section>
+
+
+<!-- BALLOONS -->
+<section id="balloons" class="screen">
+    <div class="card balloon-card">
+
+        <p class="label">MISSION 5 • POP CHALLENGE</p>
+
+        <h1>Pop all the balloons! 🎈</h1>
+
+        <p>Every balloon has a special wish for you.</p>
+
+        <div id="balloonArea" class="balloon-area"></div>
+
+        <button
+            id="balloonBtn"
+            class="game-btn hidden"
+            onclick="nextScreen('photos')"
+        >
+            NEXT MISSION →
+        </button>
+
+    </div>
+</section>
+
+
+<!-- WISH POPUP -->
+<div id="wishPopup" class="wish-popup">
+    <div class="wish-popup-card">
+
+        <div class="popup-icon">💗</div>
+
+        <p id="popupWish"></p>
+
+        <button class="game-btn small" onclick="closeWish()">
+            NICE! ❤️
+        </button>
+
+    </div>
+</div>
+
+
+<!-- PHOTOS -->
+<section id="photos" class="screen">
+    <div class="card wide">
+
+        <p class="label">MISSION 6 • ABHIRAJ'S GALLERY</p>
+
+        <h1>Some memories 📸</h1>
+
+        <p>Swipe through all the photos!</p>
+
+        <div
+            id="photoFrame"
+            class="photo-frame"
+            ontouchstart="touchStart(event)"
+            ontouchend="touchEnd(event)"
+        >
+            <img
+                id="mainPhoto"
+                src="abhiraj1.jpg"
+                alt="Abhiraj"
+            >
+        </div>
+
+        <div class="photo-controls">
+            <button onclick="previousPhoto()">←</button>
+
+            <span id="photoCount">1 / 5</span>
+
+            <button onclick="nextPhoto()">→</button>
+        </div>
+
+        <p class="swipe-hint">
+            ← Swipe to explore →
+        </p>
+
+        <button
+            id="photoBtn"
+            class="game-btn hidden"
+            onclick="nextScreen('clip')"
+        >
+            NEXT MISSION →
+        </button>
+
+    </div>
+</section>
+
+
+<!-- VIDEO -->
+<section id="clip" class="screen">
+    <div class="card wide">
+
+        <p class="label">MISSION 7 • SPECIAL DELIVERY</p>
+
+        <h1>A little surprise has arrived 🐱</h1>
+
+        <p>Watch till the end...</p>
+
+        <div class="video-frame">
+
+            <video id="catVideo" controls playsinline>
+                <source src="cat-video.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+
+        </div>
+
+        <button
+            class="game-btn"
+            onclick="nextScreen('gift')"
+        >
+            CONTINUE →
+        </button>
+
+    </div>
+</section>
+
+
+<!-- GIFT -->
+<section id="gift" class="screen">
+    <div class="card">
+
+        <p class="label">FINAL MISSION</p>
+
+        <h1 id="giftTitle">
+            Tap to see your gift 🎁
+        </h1>
+
+        <div
+            id="giftBox"
+            class="gift-box"
+            onclick="revealGift()"
+        >
+            🎁
+        </div>
+
+        <p id="giftInstruction">
+            Tap the gift to open it
+        </p>
+
+        <div id="giftMessage" class="hidden">
+
+            <p class="final-message">
+                Happy Birthday Abhiraj! 🎂🥳
+                Tere saath hamesha ek alag hi comfort aur
+                friendly vibe feel hoti hai. Tu sirf ek classmate
+                nahi, balki ek aisa dost hai jiske saath mazaak,
+                masti aur random baatein sab kuch easily share
+                kiya ja sakta hai. 😄❤️
+
+                Bas aise hi hamesha khush reh, haste reh aur
+                life mein jo bhi chahta hai woh sab achieve kar.
+                Bhagwan tujhe hamesha healthy, happy aur
+                successful rakhe. 🎉✨
+
+                Enjoy your special day to the fullest, bro!
+                Once again, Happy Birthday Abhiraj! ❤️🎂
+            </p>
+
+            <div class="gift-from">
+                Gift from Aman 😁
+            </div>
+
+            <div class="from">
+                — From Aman ❤️
+            </div>
+
+            <button
+                id="finalBtn"
+                class="game-btn"
+                type="button"
+                onclick="showFinal()"
+            >
+                🎉 ONE LAST SURPRISE 🎉
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FINAL -->
+<section id="final" class="screen final-screen">
+
     <div id="finalBalloons"></div>
 
-    <div class="card wide final-card">
-      <div class="emoji">🎉🎂❤️</div>
+    <div class="final-content">
 
-      <h1>Happy Birthday Sujeet Bhaiya!</h1>
+        <div class="final-badge">
+            🏆 MISSION COMPLETE
+        </div>
 
-      <p class="birthday-text">
-        Happy Birthday Sujeet Bhaiya! 🎂🥳 Aapke saath hamesha ek alag hi
-        comfort aur friendly vibe feel hoti hai. Aap sirf bade bhai jaise nahi
-        ho, balki ek aise person ho jinke saath mazaak, masti aur baatein sab
-        kuch easily share ki ja sakti hain. 😄❤️ Bas aise hi hamesha khush raho,
-        haste raho aur life mein jo bhi chaho woh sab achieve karo. Bhagwan
-        aapko hamesha healthy, happy aur successful rakhe. 🎉✨ Enjoy your
-        special day to the fullest, Bhaiya! Once again, Happy Birthday! ❤️🎂
-      </p>
+        <h1>
+            Happy Birthday<br>
+            Abhiraj! 🎂❤️
+        </h1>
 
-      <h2>Gift from Aman 😁</h2>
-      <p>— From Aman ❤️</p>
+        <p class="final-message">
+
+            Happy Birthday Abhiraj! 🎂🥳
+            Tere saath hamesha ek alag hi comfort aur
+            friendly vibe feel hoti hai. Tu sirf ek classmate
+            nahi, balki ek aisa dost hai jiske saath mazaak,
+            masti aur random baatein sab kuch easily share
+            kiya ja sakta hai. 😄❤️
+
+            Bas aise hi hamesha khush reh, haste reh aur
+            life mein jo bhi chahta hai woh sab achieve kar.
+            Bhagwan tujhe hamesha healthy, happy aur
+            successful rakhe. 🎉✨
+
+            Enjoy your special day to the fullest, bro!
+            Once again, Happy Birthday Abhiraj! ❤️🎂
+
+        </p>
+
+        <div class="gift-from">
+            Gift from Aman 😁
+        </div>
+
+        <div class="from">
+            — From Aman ❤️
+        </div>
+
     </div>
-  </section>
+
+</section>
 
 
-  <!-- IMPORTANT -->
-  <script src="script.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
