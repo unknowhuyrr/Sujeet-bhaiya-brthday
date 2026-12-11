@@ -1,41 +1,29 @@
 const PASSWORD = "62621762";
 
-let musicPlaying = false;
 let giftOpened = false;
+let musicStarted = false;
 
-let candleCount = 3;
-let poppedBalloons = 0;
+let candlesLeft = 3;
+let balloonsLeft = 6;
 
 let currentPhoto = 0;
-let startX = 0;
+let maxPhotoSeen = 0;
 
-const photos = [
-    "abhiraj1.jpg",
-    "abhiraj2.jpg",
-    "abhiraj3.jpg",
-    "abhiraj4.jpg",
-    "abhiraj5.jpg"
-];
-
-const wishes = [
-    "May every new year of your life bring bigger reasons to smile. ✨",
-    "May you always stay healthy, happy and surrounded by good people. ❤️",
-    "May your hard work turn every dream into something real. 🌟",
-    "May life give you countless moments worth remembering. 🎉",
-    "Keep smiling, keep growing and keep being the amazing friend you are. 😄",
-    "May this year be full of success, peace, laughter and great memories. 🫶"
-];
+let touchStartX = 0;
 
 
-// PASSWORD
+/* =========================
+   PASSWORD
+========================= */
+
 function checkPassword() {
 
     const input = document.getElementById("passwordInput");
-    const error = document.getElementById("wrongPassword");
+    const wrong = document.getElementById("wrongPassword");
 
     if (input.value === PASSWORD) {
 
-        error.textContent = "";
+        wrong.textContent = "";
 
         nextScreen("intro");
 
@@ -43,30 +31,79 @@ function checkPassword() {
 
     } else {
 
-        error.textContent = "Wrong password 😭 Try again!";
+        wrong.textContent = "Wrong password. Try again! ❌";
+
         input.value = "";
 
     }
 }
 
 
-// SCREEN CHANGE
+/* =========================
+   MUSIC
+========================= */
+
+function startMusic() {
+
+    const music = document.getElementById("bgMusic");
+
+    if (!music) return;
+
+    music.volume = 0.5;
+
+    music.play()
+        .then(() => {
+            musicStarted = true;
+        })
+        .catch(() => {
+            musicStarted = false;
+        });
+}
+
+
+function toggleMusic() {
+
+    const music = document.getElementById("bgMusic");
+    const button = document.getElementById("musicBtn");
+
+    if (!music) return;
+
+    if (music.paused) {
+
+        music.play();
+        button.textContent = "🔊";
+
+    } else {
+
+        music.pause();
+        button.textContent = "🔇";
+
+    }
+}
+
+
+/* =========================
+   SCREEN CHANGE
+========================= */
+
 function nextScreen(id) {
 
-    document.querySelectorAll(".screen").forEach(screen => {
-        screen.classList.remove("active");
-    });
+    document
+        .querySelectorAll(".screen")
+        .forEach(screen => {
+            screen.classList.remove("active");
+        });
 
-    const target = document.getElementById(id);
+    const screen = document.getElementById(id);
 
-    if (target) {
-        target.classList.add("active");
-    }
+    if (!screen) return;
+
+    screen.classList.add("active");
 
     updateMission(id);
 
     if (id === "tree") {
-        setTimeout(growTree, 500);
+        startTree();
     }
 
     if (id === "cake") {
@@ -78,19 +115,29 @@ function nextScreen(id) {
     }
 
     if (id === "photos") {
-        currentPhoto = 0;
-        updatePhoto();
+        showPhoto();
     }
+
+    if (id === "clip") {
+        setupVideo();
+    }
+
 }
 
 
-// MISSION TEXT
+/* =========================
+   MISSION TEXT
+========================= */
+
 function updateMission(id) {
 
     const level = document.getElementById("levelText");
 
+    if (!level) return;
+
     const missions = {
-        password: "PRIVATE MISSION",
+
+        password: "MISSION 1",
         intro: "MISSION 1",
         wish: "MISSION 2",
         tree: "MISSION 3",
@@ -100,101 +147,90 @@ function updateMission(id) {
         clip: "MISSION 7",
         gift: "FINAL MISSION",
         final: "MISSION COMPLETE 🏆"
+
     };
 
-    level.textContent = missions[id] || "BIRTHDAY MISSION";
+    level.textContent = missions[id] || "";
+
 }
 
 
-// MUSIC
-function startMusic() {
+/* =========================
+   TREE
+========================= */
 
-    const music = document.getElementById("bgMusic");
+function startTree() {
 
-    music.play()
-        .then(() => {
-            musicPlaying = true;
-            document.getElementById("musicBtn").textContent = "🔊";
-        })
-        .catch(() => {
-            musicPlaying = false;
-        });
-}
+    const area = document.getElementById("treeHeart");
+    const button = document.getElementById("treeBtn");
 
+    if (!area) return;
 
-function toggleMusic() {
+    area.innerHTML =
+        '<div class="tree-trunk"></div>';
 
-    const music = document.getElementById("bgMusic");
-
-    if (music.paused) {
-
-        music.play();
-        musicPlaying = true;
-        document.getElementById("musicBtn").textContent = "🔊";
-
-    } else {
-
-        music.pause();
-        musicPlaying = false;
-        document.getElementById("musicBtn").textContent = "🔇";
-
+    if (button) {
+        button.classList.add("hidden");
     }
-}
 
+    let count = 0;
 
-// TREE
-function growTree() {
-
-    const tree = document.getElementById("treeHeart");
-
-    tree.innerHTML = '<div class="tree-trunk"></div>';
-
-    let hearts = 0;
-
-    const interval = setInterval(() => {
+    const timer = setInterval(() => {
 
         const heart = document.createElement("span");
 
         heart.className = "tree-heart";
-
-        const angle = (hearts / 16) * Math.PI * 2;
-
-        const x = 100 + Math.sin(angle) * 75;
-        const y = 85 - Math.cos(angle) * 65;
-
-        heart.style.left = x + "px";
-        heart.style.top = y + "px";
-
         heart.textContent = "❤️";
 
-        tree.appendChild(heart);
+        const angle =
+            (count / 24) * Math.PI * 2;
 
-        hearts++;
+        const x =
+            Math.sin(angle) * 95;
 
-        if (hearts >= 16) {
+        const y =
+            Math.cos(angle) * 65;
 
-            clearInterval(interval);
+        heart.style.left =
+            `calc(50% + ${x}px)`;
 
-            setTimeout(() => {
+        heart.style.top =
+            `${80 + y}px`;
 
-                document
-                    .getElementById("treeBtn")
-                    .classList.remove("hidden");
+        area.appendChild(heart);
 
-            }, 500);
+        count++;
+
+        if (count >= 24) {
+
+            clearInterval(timer);
+
+            if (button) {
+                button.classList.remove("hidden");
+            }
+
         }
 
-    }, 150);
+    }, 100);
+
 }
 
 
-// CAKE
+/* =========================
+   CAKE
+========================= */
+
 function createCake() {
 
     const area = document.getElementById("cakeArea");
 
+    if (!area) return;
+
+    candlesLeft = 3;
+
     area.innerHTML = `
         <div class="cake">
+
             <div class="candles">
 
                 <div class="candle">
@@ -214,144 +250,228 @@ function createCake() {
             <div class="cake-top"></div>
             <div class="cake-middle"></div>
             <div class="cake-bottom"></div>
+
         </div>
     `;
 
-    candleCount = 3;
+    updateCandleText();
 
-    document.getElementById("candleText").textContent =
-        "3 candles remaining 🕯️";
-
-    document.getElementById("cakeBtn")
+    document
+        .getElementById("cakeBtn")
         .classList.add("hidden");
 }
 
 
 function blowCandle(flame) {
 
-    if (flame.classList.contains("off")) {
+    if (!flame || flame.classList.contains("out")) {
         return;
     }
 
-    flame.classList.add("off");
+    flame.classList.add("out");
 
-    candleCount--;
+    candlesLeft--;
 
-    if (candleCount > 0) {
+    updateCandleText();
 
-        document.getElementById("candleText").textContent =
-            candleCount + " candles remaining 🕯️";
+    if (candlesLeft === 0) {
 
-    } else {
-
-        document.getElementById("candleText").textContent =
-            "All candles are out! 🎉";
-
-        document.getElementById("cakeBtn")
+        document
+            .getElementById("cakeBtn")
             .classList.remove("hidden");
 
-        createCakeSparkles();
+        createSparkles();
+
     }
+
 }
 
 
-// BALLOONS
+function updateCandleText() {
+
+    const text =
+        document.getElementById("candleText");
+
+    if (!text) return;
+
+    if (candlesLeft > 0) {
+
+        text.textContent =
+            `${candlesLeft} candles remaining 🕯️`;
+
+    } else {
+
+        text.textContent =
+            "All candles are out! 🎉🎂";
+
+    }
+
+}
+
+
+/* =========================
+   BALLOONS
+========================= */
+
+const wishes = [
+
+    "May every new year of your life bring bigger reasons to smile. ✨",
+
+    "May you always stay healthy, happy and surrounded by good people. ❤️",
+
+    "May your hard work turn every dream into something real. 🌟",
+
+    "May life give you countless moments worth remembering. 🎉",
+
+    "Keep smiling, keep growing and keep being the amazing friend you are. 😄",
+
+    "May this year be full of success, peace, laughter and great memories. 🫶"
+
+];
+
+
 function createBalloons() {
 
-    const area = document.getElementById("balloonArea");
+    const area =
+        document.getElementById("balloonArea");
+
+    if (!area) return;
 
     area.innerHTML = "";
 
-    poppedBalloons = 0;
-
-    document.getElementById("balloonBtn")
-        .classList.add("hidden");
+    balloonsLeft = 6;
 
     const colors = [
         "pink",
         "purple",
         "blue",
         "yellow",
-        "green",
-        "orange"
+        "red",
+        "green"
     ];
 
-    colors.forEach((color, index) => {
+    for (let i = 0; i < 6; i++) {
 
-        const balloon = document.createElement("div");
+        const balloon =
+            document.createElement("div");
 
-        balloon.className = "balloon " + color;
+        balloon.className =
+            `balloon ${colors[i]}`;
 
-        balloon.textContent = "🎈";
+        balloon.innerHTML = `
+            <span>🎈</span>
+        `;
 
-        balloon.style.animationDelay =
-            (index * 0.15) + "s";
-
-        balloon.onclick = () => popBalloon(balloon, index);
+        balloon.onclick =
+            () => popBalloon(balloon, i);
 
         area.appendChild(balloon);
-    });
+
+    }
+
+    document
+        .getElementById("balloonBtn")
+        .classList.add("hidden");
+
 }
 
 
 function popBalloon(balloon, index) {
 
-    if (balloon.classList.contains("popped")) {
+    if (!balloon || balloon.classList.contains("popped")) {
         return;
     }
 
     balloon.classList.add("popped");
 
-    poppedBalloons++;
+    balloonsLeft--;
 
-    const wish =
-        wishes[index % wishes.length];
+    showWish(wishes[index]);
 
-    document.getElementById("popupWish").textContent =
-        wish;
+}
 
-    document.getElementById("wishPopup")
-        .classList.add("show");
 
-    if (poppedBalloons === 6) {
+function showWish(message) {
 
-        setTimeout(() => {
+    const popup =
+        document.getElementById("wishPopup");
 
-            document.getElementById("balloonBtn")
-                .classList.remove("hidden");
+    const text =
+        document.getElementById("popupWish");
 
-        }, 600);
-    }
+    if (!popup || !text) return;
+
+    text.textContent = message;
+
+    popup.classList.add("show");
+
 }
 
 
 function closeWish() {
 
-    document.getElementById("wishPopup")
-        .classList.remove("show");
+    const popup =
+        document.getElementById("wishPopup");
+
+    popup.classList.remove("show");
+
+    if (balloonsLeft === 0) {
+
+        document
+            .getElementById("balloonBtn")
+            .classList.remove("hidden");
+
+        createSparkles();
+
+    }
+
 }
 
 
-// PHOTOS
-function updatePhoto() {
+/* =========================
+   PHOTOS
+========================= */
 
-    const photo = document.getElementById("mainPhoto");
+const photos = [
 
-    photo.src = photos[currentPhoto];
+    "abhiraj1.jpeg",
+    "abhiraj2.jpeg",
+    "abhiraj3.jpeg",
+    "abhiraj4.jpeg",
+    "abhiraj5.jpeg"
 
-    document.getElementById("photoCount").textContent =
-        (currentPhoto + 1) + " / " + photos.length;
+];
 
-    if (currentPhoto === photos.length - 1) {
 
-        document.getElementById("photoBtn")
+function showPhoto() {
+
+    const image =
+        document.getElementById("mainPhoto");
+
+    const count =
+        document.getElementById("photoCount");
+
+    if (!image) return;
+
+    image.src = photos[currentPhoto];
+
+    if (count) {
+        count.textContent =
+            `${currentPhoto + 1} / ${photos.length}`;
+    }
+
+    if (currentPhoto > maxPhotoSeen) {
+        maxPhotoSeen = currentPhoto;
+    }
+
+    if (maxPhotoSeen === photos.length - 1) {
+
+        document
+            .getElementById("photoBtn")
             .classList.remove("hidden");
 
-    } else {
-
-        document.getElementById("photoBtn")
-            .classList.add("hidden");
     }
+
 }
 
 
@@ -361,8 +481,10 @@ function nextPhoto() {
 
         currentPhoto++;
 
-        updatePhoto();
+        showPhoto();
+
     }
+
 }
 
 
@@ -372,14 +494,18 @@ function previousPhoto() {
 
         currentPhoto--;
 
-        updatePhoto();
+        showPhoto();
+
     }
+
 }
 
 
 function touchStart(event) {
 
-    startX = event.changedTouches[0].screenX;
+    touchStartX =
+        event.changedTouches[0].screenX;
+
 }
 
 
@@ -389,90 +515,183 @@ function touchEnd(event) {
         event.changedTouches[0].screenX;
 
     const difference =
-        startX - endX;
+        touchStartX - endX;
 
-    if (difference > 50) {
-
-        nextPhoto();
-
-    } else if (difference < -50) {
-
-        previousPhoto();
-    }
-}
-
-
-// VIDEO
-const video = document.getElementById("catVideo");
-
-video.addEventListener("play", () => {
-
-    const music = document.getElementById("bgMusic");
-
-    music.pause();
-
-});
-
-
-video.addEventListener("ended", () => {
-
-    startMusic();
-
-});
-
-
-// GIFT
-function revealGift() {
-
-    if (giftOpened) {
+    if (Math.abs(difference) < 50) {
         return;
     }
 
+    if (difference > 0) {
+        nextPhoto();
+    } else {
+        previousPhoto();
+    }
+
+}
+
+
+/* =========================
+   VIDEO
+========================= */
+
+function setupVideo() {
+
+    const video =
+        document.getElementById("catVideo");
+
+    const music =
+        document.getElementById("bgMusic");
+
+    if (!video) return;
+
+    video.onplay = function () {
+
+        if (music) {
+            music.pause();
+        }
+
+    };
+
+    video.onended = function () {
+
+        if (music && musicStarted) {
+            music.play().catch(() => {});
+        }
+
+    };
+
+}
+
+
+/* =========================
+   GIFT
+========================= */
+
+function revealGift() {
+
+    if (giftOpened) return;
+
     giftOpened = true;
 
-    document.getElementById("giftBox").textContent = "🎉";
+    const box =
+        document.getElementById("giftBox");
 
-    document.getElementById("giftTitle").textContent =
-        "A little message for you ❤️";
+    const title =
+        document.getElementById("giftTitle");
 
-    document.getElementById("giftInstruction").textContent =
-        "A special message from your friend...";
+    const instruction =
+        document.getElementById("giftInstruction");
 
-    document.getElementById("giftMessage")
-        .classList.remove("hidden");
+    const message =
+        document.getElementById("giftMessage");
+
+    if (box) {
+        box.textContent = "🎉";
+    }
+
+    if (title) {
+        title.textContent =
+            "A little message for you ❤️";
+    }
+
+    if (instruction) {
+        instruction.textContent =
+            "From your friend Aman 😄";
+    }
+
+    if (message) {
+
+        message.classList.remove("hidden");
+
+        /* Force message to appear */
+        message.style.display = "block";
+
+    }
+
+    createSparkles();
+
 }
 
 
 function showFinal() {
 
-    document.querySelectorAll(".screen").forEach(screen => {
-        screen.classList.remove("active");
-    });
+    document
+        .querySelectorAll(".screen")
+        .forEach(screen => {
+            screen.classList.remove("active");
+        });
 
-    document.getElementById("final")
-        .classList.add("active");
+    const finalScreen =
+        document.getElementById("final");
 
-    document.getElementById("levelText").textContent =
-        "MISSION COMPLETE 🏆";
+    if (finalScreen) {
+        finalScreen.classList.add("active");
+    }
+
+    const level =
+        document.getElementById("levelText");
+
+    if (level) {
+        level.textContent =
+            "MISSION COMPLETE 🏆";
+    }
 
     createFinalBalloons();
 
     createSparkles();
+
 }
 
 
-// FINAL BALLOONS
+/* =========================
+   SPARKLES
+========================= */
+
+function createSparkles() {
+
+    for (let i = 0; i < 15; i++) {
+
+        const sparkle =
+            document.createElement("div");
+
+        sparkle.className = "sparkle";
+
+        sparkle.textContent = "✨";
+
+        sparkle.style.left =
+            Math.random() * 100 + "vw";
+
+        sparkle.style.top =
+            Math.random() * 100 + "vh";
+
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => {
+            sparkle.remove();
+        }, 1800);
+
+    }
+
+}
+
+
+/* =========================
+   FINAL BALLOONS
+========================= */
+
 function createFinalBalloons() {
 
     const area =
         document.getElementById("finalBalloons");
+
+    if (!area) return;
 
     area.innerHTML = "";
 
     for (let i = 0; i < 18; i++) {
 
         const balloon =
-            document.createElement("span");
+            document.createElement("div");
 
         balloon.className =
             "final-balloon";
@@ -486,60 +705,31 @@ function createFinalBalloons() {
             Math.random() * 2 + "s";
 
         area.appendChild(balloon);
+
     }
+
 }
 
 
-// SPARKLES
-function createSparkles() {
+/* =========================
+   PASSWORD ENTER KEY
+========================= */
 
-    const final =
-        document.getElementById("final");
+document.addEventListener("DOMContentLoaded", function () {
 
-    for (let i = 0; i < 35; i++) {
+    const input =
+        document.getElementById("passwordInput");
 
-        const sparkle =
-            document.createElement("span");
+    if (input) {
 
-        sparkle.className = "sparkle";
+        input.addEventListener("keydown", function (event) {
 
-        sparkle.textContent = "✦";
+            if (event.key === "Enter") {
+                checkPassword();
+            }
 
-        sparkle.style.left =
-            Math.random() * 100 + "%";
+        });
 
-        sparkle.style.top =
-            Math.random() * 100 + "%";
-
-        sparkle.style.animationDelay =
-            Math.random() * 2 + "s";
-
-        final.appendChild(sparkle);
     }
-}
 
-
-function createCakeSparkles() {
-
-    const cake =
-        document.getElementById("cakeArea");
-
-    for (let i = 0; i < 12; i++) {
-
-        const sparkle =
-            document.createElement("span");
-
-        sparkle.className =
-            "cake-sparkle";
-
-        sparkle.textContent = "✨";
-
-        sparkle.style.left =
-            Math.random() * 100 + "%";
-
-        sparkle.style.top =
-            Math.random() * 100 + "%";
-
-        cake.appendChild(sparkle);
-    }
-}
+});
